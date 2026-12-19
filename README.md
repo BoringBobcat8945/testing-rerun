@@ -1,27 +1,18 @@
-# Gym Rerun Guide
+# PokeMMO Gym Rerun Guide
 
-A lightweight static website designed for GitHub Pages. It has a team section, region navigation, gym cards, lead Pokémon, conditional solves, and heal checkpoints.
+A static GitHub Pages website built from the supplied `Game of Thrones.pdf` gym rerun notes.
 
-## Edit your content
+## Color preservation
 
-Open `data.js` and fill in:
-
-- `requirements`: the checklist displayed at the top.
-- `team`: your Pokémon, stats, moves, and held items. Add a `sprite` URL to use a Gen 5 sprite (for example `https://play.pokemonshowdown.com/sprites/bw/heatran.png`).
-- `regions`: your route grouped by region.
-- Each gym stop's `solves`: add one or more solve instructions.
-- Use a solve's `condition` for matchup-specific alternatives.
-- Add `{ type: "heal", label: "HEAL" }` as a checkpoint between gyms.
-
-No build tools or dependencies are required.
+Every displayed guide page is a raster preview rendered directly from the supplied PDF. This preserves the original colors of Pokémon names, movesets, and reminder text without assigning or guessing colors. The original PDF is also included in the project.
 
 ## Publish with GitHub Pages
 
-1. Create a new GitHub repository.
-2. Upload `index.html`, `data.js`, and `README.md` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/(root)`, then save.
-6. Wait for GitHub Pages to publish your site.
+1. Create a new repository on GitHub (for example, `pokemmo-gym-guide`).
+2. Upload **all files and folders** in this project to the repository root. Keep the `assets` folder and its images together.
+3. Open **Settings → Pages** in the repository.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)`, then click **Save**.
+6. Wait for GitHub Pages to publish. Your website URL will be shown in the Pages settings.
 
-Whenever you edit `data.js` and push the changes, the website updates automatically.
+No build tools or dependencies are required.

@@ -1,95 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131b">
-<title>Gym Rerun Guide</title>
-<style>
-:root{--bg:#10131b;--panel:#191e2a;--panel2:#202737;--line:#30394b;--text:#edf1f8;--muted:#9ba8bb;--accent:#8b9cff;--accent2:#b7c1ff;--green:#78d6a4;--yellow:#f2ca78;--red:#ff8c93}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29304a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:var(--accent2)}.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}
-header{padding:26px 0 22px;border-bottom:1px solid var(--line);margin-bottom:25px}
-.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.04em}
-.subtitle{color:var(--muted);max-width:700px;margin:0}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill,.tag{border:1px solid var(--line);background:#171d29;color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12px}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}
-aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
-aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
-nav{display:grid;gap:4px}nav a{padding:7px 9px;border-radius:8px;text-decoration:none;color:#cbd4e4;font-size:13px}nav a:hover{background:var(--panel2);color:white}
-main{min-width:0}.section{margin-bottom:26px;scroll-margin-top:18px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 12px}
-h2{font-size:22px;margin:0;letter-spacing:-.02em}h3{font-size:17px;margin:0}
-.kicker{color:var(--muted);font-size:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.requirements{display:flex;flex-wrap:wrap;gap:9px}.requirements span{background:var(--panel2);border-radius:9px;padding:8px 11px;color:#dbe2ef;font-size:13px}
-.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pokemon{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
-.poke-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.sprite{width:66px;height:66px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;flex:none;overflow:hidden}.sprite img{width:58px;height:58px;object-fit:contain;image-rendering:auto}
-.poke-name{font-weight:800;font-size:16px}.poke-meta{font-size:12px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;color:#cbd4e4;font-size:12px;margin:10px 0}
-.moves{display:flex;flex-wrap:wrap;gap:6px}.move{background:#252e40;border:1px solid #35415a;border-radius:7px;padding:4px 8px;font-size:12px}
-.item{color:var(--yellow);font-size:12px;margin-top:9px}
-.region{margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:23px}
-.gym-list{display:grid;gap:12px}
-.gym{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.gym-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:linear-gradient(90deg,#222b3d,#191e2a);border-bottom:1px solid var(--line)}
-.gym-title{display:flex;align-items:center;gap:10px}.gym-number{width:28px;height:28px;display:grid;place-items:center;background:#303b58;color:var(--accent2);border-radius:8px;font-weight:800;font-size:12px}
-.gym-body{padding:15px 16px}.leader{color:var(--muted);font-size:12px;margin-top:2px}
-.solve{border-left:3px solid var(--accent);background:#20283a;padding:11px 13px;border-radius:0 9px 9px 0;margin:10px 0}
-.solve.conditional{border-left-color:var(--yellow)}.solve .condition{color:var(--yellow);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.solve p{margin:3px 0}.solve strong{color:white}
-.leads{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.lead{background:#303b58;color:#e1e6ff;padding:4px 8px;border-radius:7px;font-size:12px}
-.note{color:#c4cedd;font-size:13px;margin-top:10px}.heal{border:1px solid #745c31;background:#332a1b;color:#f3d69b;border-radius:11px;padding:11px 14px;font-weight:800;letter-spacing:.04em;text-align:center}
-.empty{border:1px dashed #46516a;color:var(--muted);padding:20px;border-radius:12px;text-align:center}
-footer{color:#778398;text-align:center;font-size:12px;margin-top:35px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}nav{display:flex;overflow:auto;padding-bottom:3px}nav a{white-space:nowrap}.team-grid{grid-template-columns:1fr}.wrap{padding:18px 13px 50px}.gym-head{align-items:flex-start}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="A PokeMMO gym rerun reference guide, preserving the original PDF's Pokémon and moveset colors.">
+  <title>PokeMMO Gym Rerun Guide</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="eyebrow" id="eyebrow">PokéMMO • Route planner</div>
-  <h1 id="page-title">Gym Rerun Guide</h1>
-  <p class="subtitle" id="page-subtitle">Your custom team, routes, and battle solves in one place.</p>
-  <div class="pills"><span class="pill" id="team-count">0 team members</span><span class="pill" id="gym-count">0 gym stops</span><span class="pill">Custom route guide</span></div>
-</header>
-<div class="layout">
-<aside><h2>On this page</h2><nav id="nav"></nav></aside>
-<main>
-<section class="section" id="requirements"><div class="section-head"><h2>Requirements</h2></div><div class="panel requirements" id="requirements-list"></div></section>
-<section class="section" id="team"><div class="section-head"><h2>Team</h2><span class="kicker">Your battle lineup</span></div><div class="team-grid" id="team-grid"></div></section>
-<section class="section" id="routes"><div class="section-head"><h2>Routes & Solves</h2><span class="kicker">Follow in order</span></div><div id="route-content"></div></section>
-</main>
-</div>
-<footer>Personal route guide • Edit <code>data.js</code> to add your own team, routes, and solves.</footer>
-</div>
-<script src="data.js"></script>
-<script>
-const data = window.GUIDE_DATA || {};
-const $ = s => document.querySelector(s);
-$('#eyebrow').textContent = data.eyebrow || 'PokéMMO • Route planner';
-$('#page-title').textContent = data.title || 'Gym Rerun Guide';
-$('#page-subtitle').textContent = data.subtitle || 'Your custom team, routes, and battle solves in one place.';
-const team = data.team || [], regions = data.regions || [];
-const gymTotal = regions.reduce((n,r)=>n+(r.stops||[]).filter(s=>s.type!=='heal').length,0);
-$('#team-count').textContent = `${team.length} team members`;
-$('#gym-count').textContent = `${gymTotal} gym stops`;
-$('#requirements-list').innerHTML = (data.requirements||['Add your requirements in data.js']).map(x=>`<span>${esc(x)}</span>`).join('');
-$('#team-grid').innerHTML = team.length ? team.map(p=>`
-<article class="pokemon"><div class="poke-top"><div class="sprite">${p.sprite?`<img src="${esc(p.sprite)}" alt="${esc(p.name)} Gen 5 sprite" loading="lazy">`:esc(p.icon||'✦')}</div><div><div class="poke-name">${esc(p.name)}</div><div class="poke-meta">${esc(p.role||'Team member')}</div></div></div>
-<div class="stats"><span><b>Ability:</b> ${esc(p.ability||'—')}</span><span><b>Nature:</b> ${esc(p.nature||'—')}</span><span><b>IVs:</b> ${esc(p.ivs||'—')}</span><span><b>EVs:</b> ${esc(p.evs||'—')}</span></div>
-<div class="moves">${(p.moves||[]).map(m=>`<span class="move">${esc(m)}</span>`).join('')}</div>${p.item?`<div class="item">Held item: ${esc(p.item)}</div>`:''}</article>`).join('') : '<div class="empty">Add your Pokémon to the team array in data.js.</div>';
-const nav = [{id:'requirements',label:'Requirements'},{id:'team',label:'Team'}];
-$('#route-content').innerHTML = regions.length ? regions.map((r,ri)=>`<section class="section" id="region-${ri}"><h2 class="region">${esc(r.name)}</h2><div class="gym-list">${(r.stops||[]).map((s,si)=>s.type==='heal'?`<div class="heal">✚ ${esc(s.label||'HEAL')}</div>`:`
-<article class="gym"><div class="gym-head"><div class="gym-title"><span class="gym-number">${si+1}</span><div><h3>${esc(s.city||'Gym stop')}</h3><div class="leader">${esc(s.leader||'Gym leader: TBD')}</div></div></div>${s.optional?'<span class="tag">Optional</span>':''}</div>
-<div class="gym-body">${s.lead?.length?`<div class="kicker">LEAD WITH</div><div class="leads">${s.lead.map(x=>`<span class="lead">${esc(x)}</span>`).join('')}</div>`:''}
-${(s.solves||[]).map(v=>`<div class="solve ${v.condition?'conditional':''}">${v.condition?`<div class="condition">${esc(v.condition)}</div>`:''}<p>${esc(v.text||'Add solve instructions.')}</p>${v.switch?`<p><strong>Switch / send out:</strong> ${esc(v.switch)}</p>`:''}</div>`).join('')}
-${s.note?`<p class="note">Note: ${esc(s.note)}</p>`:''}</div></article>`).join('')}</div></section>`).join('') : '<div class="empty">Your routes will appear here. Add regions and gym stops in data.js.</div>';
-regions.forEach((r,i)=>nav.push({id:`region-${i}`,label:r.name}));
-$('#nav').innerHTML = nav.map(n=>`<a href="#${n.id}">${esc(n.label)}</a>`).join('');
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-</script>
-</body></html>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PokeMMO Gym Rerun Guide home"><span class="brand-mark">P</span><span>PokeMMO <b>Gym Rerun</b></span></a>
+    <div class="top-actions"><a class="pdf-link" href="Game%20of%20Thrones.pdf" target="_blank" rel="noopener">Open original PDF ↗</a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰</button></div>
+  </header>
+  <div class="shell" id="top">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-heading">GUIDE NAVIGATION</div>
+      <a class="nav-link active" href="#unova"><span class="nav-dot"></span>Unova <small>Pages 1–4</small></a>
+      <a class="nav-link" href="#hoenn"><span class="nav-dot"></span>Hoenn <small>Pages 5–6</small></a>
+      <a class="nav-link" href="#kanto"><span class="nav-dot"></span>Kanto <small>Pages 7–9</small></a>
+      <a class="nav-link" href="#johto"><span class="nav-dot"></span>Johto <small>Pages 10–12</small></a>
+      <a class="nav-link" href="#sinnoh"><span class="nav-dot"></span>Sinnoh <small>Pages 13–16</small></a>
+      <div class="side-note"><strong>Color accuracy</strong><p>Pokémon names, movesets and reminders are shown directly from your PDF so their original colors are preserved.</p></div>
+      <div class="side-foot">Personal gym rerun reference</div>
+    </aside>
+    <main class="content">
+      <section class="intro">
+        <div class="eyebrow">POKEMMO · TRAINER REFERENCE</div>
+        <h1>Gym Rerun <span>Guide</span></h1>
+        <p>Your regional gym notes, leads, movesets and reminders in one place.</p>
+        <div class="intro-meta"><span>◉ 5 regions</span><span>▤ 16 PDF pages</span><span>Original color coding</span></div>
+      </section>
+      <div class="notice"><span class="notice-icon">i</span><div><b>Original PDF colors preserved</b><p>These page previews are rendered from your PDF. Pokémon and move text colors are not recolored or guessed.</p></div></div>
+      <section class="region" id="unova"><div class="region-heading"><div><div class="eyebrow">REGION 01</div><h2>Unova</h2></div><span class="page-count">4 pages</span></div><div class="pages" data-region="Unova"></div></section>
+      <section class="region" id="hoenn"><div class="region-heading"><div><div class="eyebrow">REGION 02</div><h2>Hoenn</h2></div><span class="page-count">2 pages</span></div><div class="pages" data-region="Hoenn"></div></section>
+      <section class="region" id="kanto"><div class="region-heading"><div><div class="eyebrow">REGION 03</div><h2>Kanto</h2></div><span class="page-count">3 pages</span></div><div class="pages" data-region="Kanto"></div></section>
+      <section class="region" id="johto"><div class="region-heading"><div><div class="eyebrow">REGION 04</div><h2>Johto</h2></div><span class="page-count">3 pages</span></div><div class="pages" data-region="Johto"></div></section>
+      <section class="region" id="sinnoh"><div class="region-heading"><div><div class="eyebrow">REGION 05</div><h2>Sinnoh</h2></div><span class="page-count">4 pages</span></div><div class="pages" data-region="Sinnoh"></div></section>
+      <footer><span>PokeMMO Gym Rerun Guide</span><span>Built from the supplied PDF · GitHub Pages ready</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
