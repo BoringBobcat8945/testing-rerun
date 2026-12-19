@@ -1,4 +1,7 @@
 const D=window.GYM_DATA;
+const TEAM_COLORS={Heatran:'#f08a55',Blastoise:'#63b8f0',Typhlosion:'#f1a34b',Meloetta:'#c79af2',Vanilluxe:'#9edcf2',Weezing:'#a7c477'};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const colorMoves=(text)=>{let out=text; D.team.forEach(p=>{const color=TEAM_COLORS[p.name]||'#fff'; p.moves.split(' · ').forEach(move=>{const re=new RegExp('('+esc(move)+')','gi');out=out.replace(re,`<span class="skill" style="--skill:${color}">$1</span>`);});}); return out;};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9-]/g,'').replaceAll(' ','-');
 const POKEMON_IDS={
   heatran:485,blastoise:9,typhlosion:157,meloetta:648,vanilluxe:584,weezing:110,
@@ -29,7 +32,7 @@ const spriteImg=(n,cls='')=>{
   const animated=sprite(n),fallback=fallbackSprite(n);
   return `<img class="${cls}" src="${animated||fallback}" alt="${n}" loading="lazy" ${animated&&fallback?`onerror="this.onerror=null;this.src='${fallback}'"`:''}>`;
 };
-document.getElementById('team-grid').innerHTML=D.team.map(p=>`<article class="team-card">${spriteImg(p.name,"mon-img")}<div><h3>${p.name}</h3><p>${p.moves}</p></div></article>`).join('');
+document.getElementById('team-grid').innerHTML=D.team.map(p=>`<article class="team-card" style="--lead-color:${TEAM_COLORS[p.name]}">${spriteImg(p.name,"mon-img")}<div><h3>${p.name}</h3><p>${p.moves.split(' · ').map(m=>`<span class="skill" style="--skill:${TEAM_COLORS[p.name]}">${m}</span>`).join(' ')}</p></div></article>`).join('');
 const list=document.getElementById('route-list'), search=document.getElementById('search');
 function renderRoute(){
   const q=search.value.trim().toLowerCase();
@@ -40,7 +43,7 @@ function renderRoute(){
       html+=`<section class="region-block"><div class="region-banner">${r.name.toUpperCase()} <span style="font:500 10px 'DM Sans';color:var(--muted)">/ ${gyms.length} STOPS SHOWN</span></div>`;
       gyms.forEach((g,i)=>{
         count++;
-        html+=`<details class="gym" open><summary><span class="gym-title">${String(i+1).padStart(2,'0')} / ${g.name.toUpperCase()}</span><span class="gym-tags">${g.optional?'<span class="tag optional">OPTIONAL</span>':''}${g.test?'<span class="tag test">TEST</span>':''}<span class="tag">LEAD PAIR</span></span></summary><div class="gym-body"><div class="lead-label">LEAD WITH</div><div class="lead-row">${g.lead.map(n=>`<div class="lead">${spriteImg(n)}${n}</div>`).join('')}</div><ul class="moves">${g.plan.map(x=>`<li>${x}</li>`).join('')}</ul>${g.note?`<div class="note">${g.note}</div>`:''}</div></details>`;
+        html+=`<details class="gym" open><summary><span class="gym-title">${String(i+1).padStart(2,'0')} / ${g.name.toUpperCase()}</span><span class="gym-tags">${g.optional?'<span class="tag optional">OPTIONAL</span>':''}${g.test?'<span class="tag test">TEST</span>':''}<span class="tag">LEAD PAIR</span></span></summary><div class="gym-body"><div class="lead-label">LEAD WITH</div><div class="lead-row">${g.lead.map(n=>`<div class="lead" style="--lead-color:${TEAM_COLORS[n]||'#d7e2ec'}">${spriteImg(n)}${n}</div>`).join('')}</div><ul class="moves">${g.plan.map(x=>`<li>${colorMoves(x)}</li>`).join('')}</ul>${g.note?`<div class="note">${colorMoves(g.note)}</div>`:''}</div></details>`;
       });
       if(r.heal) html+=`<div class="heal">✦ RESOURCE CHECK — ${r.heal}</div>`;
       html+='</section>';
