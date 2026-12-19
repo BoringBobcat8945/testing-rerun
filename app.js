@@ -1,7 +1,21 @@
 const D=window.GYM_DATA;
-const TEAM_COLORS={Heatran:'#f08a55',Blastoise:'#63b8f0',Typhlosion:'#f1a34b',Meloetta:'#c79af2',Vanilluxe:'#9edcf2',Weezing:'#a7c477'};
+const TEAM_COLORS={
+  Heatran:'#ff626b',      // vivid ember red
+  Typhlosion:'#ffc247',   // bright flame gold
+  Blastoise:'#4f9dff',    // strong water blue
+  Vanilluxe:'#75e6d0',    // contrasting glacial teal
+  Meloetta:'#c99aff',     // orchid purple
+  Weezing:'#a8d66d'       // toxic lime
+};
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const colorMoves=(text)=>{let out=text; D.team.forEach(p=>{const color=TEAM_COLORS[p.name]||'#fff'; p.moves.split(' · ').forEach(move=>{const re=new RegExp('('+esc(move)+')','gi');out=out.replace(re,`<span class="skill" style="--skill:${color}">$1</span>`);});}); return out;};
+const escapeHTML=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+const MOVE_COLORS={};
+D.team.forEach(p=>p.moves.split(' · ').forEach(move=>{(MOVE_COLORS[move]??=[]).push(TEAM_COLORS[p.name]||'#fff');}));
+const MOVE_PATTERN=new RegExp(Object.keys(MOVE_COLORS).sort((a,b)=>b.length-a.length).map(esc).join('|'),'gi');
+const colorMoves=text=>escapeHTML(text).replace(MOVE_PATTERN,match=>{
+  const colors=MOVE_COLORS[Object.keys(MOVE_COLORS).find(m=>m.toLowerCase()===match.toLowerCase())]||['#fff'];
+  return colors.length>1?`<span class="skill shared-skill" style="--skill:${colors[0]};--skill2:${colors[1]}">${match}</span>`:`<span class="skill" style="--skill:${colors[0]}">${match}</span>`;
+});
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9-]/g,'').replaceAll(' ','-');
 const POKEMON_IDS={
   heatran:485,blastoise:9,typhlosion:157,meloetta:648,vanilluxe:584,weezing:110,
