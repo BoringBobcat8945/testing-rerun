@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b2d">
+<title>Pokémon Gym Rerun Planner</title>
+<style>
+:root{--bg:#101321;--panel:#1a2035;--panel2:#202943;--line:#35405e;--text:#eef2ff;--muted:#aab5d1;--accent:#8b9cff;--gold:#f6c96b;--red:#ff8585;--green:#83ddb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29365e 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 20px 20px;text-align:center;border-bottom:1px solid var(--line);background:#111729cc}
+header h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:.03em}header p{color:var(--muted);margin:5px 0 0}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 70px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px}
+button,.filelabel{border:1px solid #53618b;background:#293452;color:var(--text);padding:9px 13px;border-radius:9px;font-weight:650;cursor:pointer}
+button:hover,.filelabel:hover{filter:brightness(1.18)}button.primary{background:#6679df;border-color:#8392ff;color:white}button.danger{background:#492d3c;border-color:#89536b}
+.filelabel input{display:none}
+.notice{max-width:900px;margin:0 auto 20px;color:var(--muted);font-size:.9rem;text-align:center}
+section.panel{background:linear-gradient(145deg,#1b233b,#171d30);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 12px 30px #0002}
+h2{margin:0 0 13px;font-size:1.25rem;color:#dce3ff;display:flex;align-items:center;gap:9px}
+h2:before{content:"";width:5px;height:23px;border-radius:5px;background:var(--accent)}
+.teamgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mon{position:relative;display:grid;grid-template-columns:94px 1fr;gap:12px;padding:13px;border:1px solid #394667;border-radius:13px;background:#202943;min-width:0}
+.spritebox{display:flex;align-items:center;justify-content:center;background:#151d30;border-radius:10px;min-height:120px}
+.spritebox img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
+.mon h3{margin:0 0 7px;font-size:1.05rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+input,textarea,select{width:100%;background:#11182a;border:1px solid #465477;color:var(--text);border-radius:7px;padding:8px;font:inherit;min-width:0}
+input::placeholder,textarea::placeholder{color:#7f8baa}
+label{display:block;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.move{display:flex;align-items:center;gap:5px}.move b{color:var(--gold);font-size:.75rem}
+.monfoot{display:flex;gap:6px;margin-top:8px}.monfoot input{font-size:.85rem}
+.regionhead{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.regionhead h2{margin:0;flex:1;font-size:1.5rem}.regionhead h2:before{height:27px}
+.gym{border:1px solid var(--line);background:#1a2237;border-radius:13px;margin:12px 0;overflow:hidden}
+.gymtop{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 15px;background:#222c47}
+.gymtop input{font-weight:750;font-size:1.05rem;background:#182139}
+.gymbody{padding:14px 15px}
+.gymmeta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.gymtext{min-height:110px;resize:vertical;line-height:1.55}
+.gymfoot{display:flex;justify-content:flex-end;gap:7px;margin-top:8px}
+.addrow{display:flex;justify-content:center;margin:13px 0}
+#intro{min-height:65px;resize:vertical}
+.small{font-size:.82rem;color:var(--muted)}
+footer{text-align:center;color:#7885a5;padding:24px}
+@media(max-width:720px){.teamgrid{grid-template-columns:1fr}.mon{grid-template-columns:80px 1fr}.spritebox img{width:80px;height:80px}.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.mon{grid-template-columns:1fr}.spritebox{min-height:90px}.gymmeta{grid-template-columns:1fr}.wrap{padding:15px 10px 50px}}
+@media print{body{background:white;color:#111}.toolbar,.addrow,.gymfoot,.monfoot,.notice button{display:none!important}.panel,.mon,.gym{background:white;color:#111;box-shadow:none;border-color:#aaa;break-inside:avoid}input,textarea{color:#111;background:white;border:0;padding:2px}.small,label{color:#444}}
+</style>
+</head>
+<body>
+<header><h1 contenteditable="true" id="pageTitle">Pokémon Gym Rerun Planner</h1><p contenteditable="true" id="subtitle">Build your team. Plan your leads. Clear every gym.</p></header>
+<div class="wrap">
+ <div class="toolbar">
+  <button class="primary" id="saveBtn">Save changes</button>
+  <button id="exportBtn">Export JSON</button>
+  <label class="filelabel">Import JSON<input type="file" id="importFile" accept=".json,application/json"></label>
+  <button id="resetBtn" class="danger">Reset sample</button>
+  <button id="printBtn">Print / Save PDF</button>
+ </div>
+ <p class="notice">Edits are saved in this browser automatically. Pokémon search is limited to National Pokédex #001–649 (Generations 1–5). Sprites use the Generation V Black &amp; White set.</p>
+ <section class="panel">
+  <h2>Requirements &amp; notes</h2>
+  <textarea id="intro" placeholder="Add requirements, preparation notes, or general strategy...">• Six Pokémon for the gym run
+• Edit the team, moves, and route notes to match your strategy</textarea>
+ </section>
+ <section class="panel">
+  <h2>Team</h2>
+  <div class="teamgrid" id="team"></div>
+  <div class="addrow"><button id="addMon">＋ Add Pokémon</button></div>
+ </section>
+ <div id="regions"></div>
+ <div class="addrow"><button id="addRegion">＋ Add region</button></div>
+ <footer>Pokémon Gym Rerun Planner · Fan-made editable guide · Pokémon sprites are loaded from PokeAPI's sprite repository.</footer>
+</div>
+<script>
+const SPRITE='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/';
+const ANIM=SPRITE+'animated/';
+const fallback=(id)=>SPRITE+id+'.png';
+const defaultData={
+ title:'Pokémon Gym Rerun Planner',subtitle:'Build your team. Plan your leads. Clear every gym.',
+ intro:'• Six Pokémon for the gym run\\n• Edit the team, moves, and route notes to match your strategy',
+ team:[
+  {id:6,name:'Charizard',ability:'Blaze',nature:'Modest',item:'Charcoal',moves:['Flamethrower','Air Slash','Dragon Pulse','Fly'],notes:'Lead / special attacker'},
+  {id:9,name:'Blastoise',ability:'Torrent',nature:'Modest',item:'Mystic Water',moves:['Surf','Ice Beam','Dark Pulse','Rapid Spin'],notes:''},
+  {id:3,name:'Venusaur',ability:'Overgrow',nature:'Calm',item:'Leftovers',moves:['Giga Drain','Sludge Bomb','Sleep Powder','Leech Seed'],notes:''},
+  {id:130,name:'Gyarados',ability:'Intimidate',nature:'Adamant',item:'Life Orb',moves:['Waterfall','Earthquake','Ice Fang','Dragon Dance'],notes:''},
+  {id:149,name:'Dragonite',ability:'Inner Focus',nature:'Adamant',item:'Lum Berry',moves:['Dragon Claw','Earthquake','Extreme Speed','Roost'],notes:''},
+  {id:448,name:'Lucario',ability:'Inner Focus',nature:'Jolly',item:'Expert Belt',moves:['Close Combat','Extreme Speed','Crunch','Swords Dance'],notes:''}
+ ],
+ regions:[
+  {name:'Kanto',gyms:[
+   {city:'Pewter City',leader:'Brock',lead:'Blastoise + Venusaur',strategy:'Lead with Blastoise and Venusaur.\\nUse Surf + Giga Drain.\\n\\nNote: Add matchup-specific instructions here.'},
+   {city:'Cerulean City',leader:'Misty',lead:'Venusaur + Lucario',strategy:'Lead with Venusaur.\\nWrite your turn-by-turn plan here.'},
+   {city:'Vermilion City',leader:'Lt. Surge',lead:'Gyarados + Venusaur',strategy:'Add your gym strategy here.'}
+  ]},
+  {name:'Johto',gyms:[{city:'Violet City',leader:'Falkner',lead:'Lucario + Blastoise',strategy:'Add your gym strategy here.'}]},
+  {name:'Hoenn',gyms:[{city:'Rustboro City',leader:'Roxanne',lead:'Blastoise + Venusaur',strategy:'Add your gym strategy here.'}]},
+  {name:'Sinnoh',gyms:[{city:'Oreburgh City',leader:'Roark',lead:'Blastoise + Venusaur',strategy:'Add your gym strategy here.'}]},
+  {name:'Unova',gyms:[{city:'Striaton City',leader:'Cilan / Chili / Cress',lead:'Charizard + Lucario',strategy:'Add your gym strategy here.'}]}
+ ]
+};
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem('gymRerunGuide'))||structuredClone(defaultData)}catch{return structuredClone(defaultData)}}
+function save(){data.title=document.getElementById('pageTitle').innerText;data.subtitle=document.getElementById('subtitle').innerText;data.intro=document.getElementById('intro').value;localStorage.setItem('gymRerunGuide',JSON.stringify(data));toast('Saved in this browser');}
+function toast(s){let n=document.getElementById('toast');if(!n){n=document.createElement('div');n.id='toast';n.style='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29385f;border:1px solid #8294ff;padding:9px 15px;border-radius:9px;z-index:9';document.body.append(n)}n.textContent=s;n.style.display='block';setTimeout(()=>n.style.display='none',1700)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sprite(p){return p.id?ANIM+p.id+'.gif': ''}
+function renderTeam(){
+ const root=document.getElementById('team');root.innerHTML='';
+ data.team.forEach((p,i)=>{
+  const card=document.createElement('article');card.className='mon';
+  card.innerHTML=`<div class="spritebox"><img src="${sprite(p)}" onerror="this.onerror=null;this.src='${fallback(p.id||0)}'" alt="${esc(p.name)} sprite"></div>
+  <div><h3>Pokémon ${i+1}</h3>
+   <div class="fields">
+    <div><label>Pokémon name / search</label><input data-k="name" data-i="${i}" value="${esc(p.name)}" list="pokemonNames" placeholder="e.g. Pikachu"></div>
+    <div><label>National Dex # (1–649)</label><input data-k="id" data-i="${i}" type="number" min="1" max="649" value="${p.id||''}"></div>
+    <div><label>Ability</label><input data-k="ability" data-i="${i}" value="${esc(p.ability)}"></div>
+    <div><label>Nature</label><input data-k="nature" data-i="${i}" value="${esc(p.nature)}"></div>
+   </div>
+   <div class="moves">${[0,1,2,3].map(m=>`<div class="move"><b>${m+1}</b><input data-move="${m}" data-i="${i}" value="${esc(p.moves?.[m]||'')}" placeholder="Move ${m+1}"></div>`).join('')}</div>
+   <div class="monfoot"><input data-k="item" data-i="${i}" value="${esc(p.item)}" placeholder="Held item"><input data-k="notes" data-i="${i}" value="${esc(p.notes)}" placeholder="Short note"></div>
+   <div class="monfoot"><button class="danger" data-remove-mon="${i}">Remove Pokémon</button></div>
+  </div>`;
+  root.append(card);
+ });
+}
+function renderRegions(){
+ const root=document.getElementById('regions');root.innerHTML='';
+ data.regions.forEach((r,ri)=>{
+  const section=document.createElement('section');section.innerHTML=`<div class="regionhead"><h2><input aria-label="Region name" data-region="${ri}" value="${esc(r.name)}"></h2><button class="danger" data-remove-region="${ri}">Remove region</button></div><div data-gym-list="${ri}"></div><div class="addrow"><button data-add-gym="${ri}">＋ Add gym to ${esc(r.name)}</button></div>`;
+  root.append(section);const list=section.querySelector('[data-gym-list]');
+  r.gyms.forEach((g,gi)=>{
+   const el=document.createElement('article');el.className='gym';
+   el.innerHTML=`<div class="gymtop"><input aria-label="Gym city" data-gymfield="city" data-r="${ri}" data-g="${gi}" value="${esc(g.city)}"><button class="danger" data-remove-gym="${ri},${gi}">Remove gym</button></div>
+   <div class="gymbody"><div class="gymmeta">
+    <div><label>Gym leader</label><input data-gymfield="leader" data-r="${ri}" data-g="${gi}" value="${esc(g.leader)}" placeholder="Gym leader"></div>
+    <div><label>Lead Pokémon / opening lineup</label><input data-gymfield="lead" data-r="${ri}" data-g="${gi}" value="${esc(g.lead)}" placeholder="e.g. Blastoise + Venusaur"></div>
+   </div><label>Strategy, moves, text &amp; notes</label><textarea class="gymtext" data-gymfield="strategy" data-r="${ri}" data-g="${gi}" placeholder="Write turn-by-turn instructions, move combinations, alternate matchups, notes...">${esc(g.strategy)}</textarea></div>`;
+   list.append(el);
+  });
+ });
+}
+function render(){document.getElementById('pageTitle').innerText=data.title;document.getElementById('subtitle').innerText=data.subtitle;document.getElementById('intro').value=data.intro;renderTeam();renderRegions();document.title=data.title}
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k!==undefined){const p=data.team[+t.dataset.i];p[t.dataset.k]=t.dataset.k==='id'?Math.max(1,Math.min(649,+t.value||1)):t.value;if(t.dataset.k==='id'||t.dataset.k==='name'){const im=t.closest('.mon').querySelector('img');if(t.dataset.k==='id'){im.src=ANIM+p.id+'.gif';im.onerror=()=>{im.onerror=null;im.src=fallback(p.id)}}}saveSilent();}
+ if(t.dataset.move!==undefined){data.team[+t.dataset.i].moves[+t.dataset.move]=t.value;saveSilent()}
+ if(t.dataset.region!==undefined){data.regions[+t.dataset.region].name=t.value;saveSilent()}
+ if(t.dataset.gymfield!==undefined){data.regions[+t.dataset.r].gyms[+t.dataset.g][t.dataset.gymfield]=t.value;saveSilent()}
+ if(t.id==='intro'){data.intro=t.value;saveSilent()}
+});
+function saveSilent(){localStorage.setItem('gymRerunGuide',JSON.stringify(data))}
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.dataset.k==='name'){const match=POKEMON.find(x=>x.name.toLowerCase()===t.value.toLowerCase());if(match){const i=+t.dataset.i;data.team[i].id=match.id;data.team[i].name=match.name;renderTeam();saveSilent()}}
+});
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.dataset.removeMon!==undefined){data.team.splice(+t.dataset.removeMon,1);renderTeam();saveSilent()}
+ if(t.dataset.removeRegion!==undefined){data.regions.splice(+t.dataset.removeRegion,1);renderRegions();saveSilent()}
+ if(t.dataset.removeGym!==undefined){const [r,g]=t.dataset.removeGym.split(',').map(Number);data.regions[r].gyms.splice(g,1);renderRegions();saveSilent()}
+ if(t.dataset.addGym!==undefined){data.regions[+t.dataset.addGym].gyms.push({city:'New City',leader:'Gym Leader',lead:'',strategy:''});renderRegions();saveSilent()}
+});
+document.getElementById('addMon').onclick=()=>{if(data.team.length>=6){toast('Team already has six slots');return}data.team.push({id:25,name:'Pikachu',ability:'',nature:'',item:'',moves:['','','',''],notes:''});renderTeam();saveSilent()};
+document.getElementById('addRegion').onclick=()=>{data.regions.push({name:'New Region',gyms:[]});renderRegions();saveSilent()};
+document.getElementById('saveBtn').onclick=save;
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('exportBtn').onclick=()=>{saveSilent();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pokemon-gym-guide.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.team)||!Array.isArray(d.regions))throw Error();data=d;render();save();}catch{alert('That file does not look like a Gym Rerun Planner JSON export.')}e.target.value=''};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset the guide to the sample team and gyms? Your current browser copy will be replaced.')){data=structuredClone(defaultData);render();save()}};
+let POKEMON=[];
+async function loadPokemon(){try{const res=await fetch('https://pokeapi.co/api/v2/pokemon-species?limit=649');const d=await res.json();POKEMON=d.results.map((p,i)=>({id:i+1,name:p.name.replace(/(^|-)([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replaceAll('-',' ')}));const dl=document.createElement('datalist');dl.id='pokemonNames';dl.innerHTML=POKEMON.map(p=>`<option value="${esc(p.name)}">`).join('');document.body.append(dl)}catch{}}
+render();loadPokemon();
+</script>
+</body></html>
