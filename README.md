@@ -1,19 +1,14 @@
-# PokéMMO Gym Rerun — Team Field Guide
+# PokéMMO Gym Rerun — Routes & Solves
 
-A static GitHub Pages website for the team's five-region gym rerun route.
+A static GitHub Pages website focused on gym routes and matchup solves. The team summary and reminders sections have been removed.
 
 ## Publish with GitHub Pages
-1. Create a new repository on GitHub (for example, `pokemmo-gym-rerun`).
-2. Upload **all files in this folder** to the repository root: `index.html`, `style.css`, `app.js`, and `data.js`.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then Save.
-6. Wait for GitHub Pages to publish your site. The URL will be shown in the Pages settings.
+1. Upload all files in this folder to the repository root: `index.html`, `style.css`, `app.js`, and `data.js`.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch `main` and folder `/ (root)`, then Save.
 
 ## Customize
-- Edit `data.js` to update Pokémon, lead pairs, routes, matchup notes, and reminders.
-- Pokémon artwork is loaded from the public PokeAPI sprites repository.
-- The site is static: no server, database, build step, or paid hosting required.
-
-## Notes
-This website uses the strategy details available in the team's generated playbook. Optional and test gyms are labeled separately. Check the original strategy document for any highly specific branches that were condensed in the playbook.
+- Edit `data.js` to update regions, gym leads, route instructions, matchup solves, and notes.
+- Pokémon sprites load from the public PokeAPI sprites repository.
+- The site is static and requires no build step or server.
