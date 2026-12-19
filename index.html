@@ -1,45 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131b">
-  <meta name="description" content="A PokeMMO gym rerun reference guide, preserving the original PDF's Pokémon and moveset colors.">
-  <title>PokeMMO Gym Rerun Guide</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="PokeMMO Gym Rerun Guide home"><span class="brand-mark">P</span><span>PokeMMO <b>Gym Rerun</b></span></a>
-    <div class="top-actions"><a class="pdf-link" href="Game%20of%20Thrones.pdf" target="_blank" rel="noopener">Open original PDF ↗</a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰</button></div>
-  </header>
-  <div class="shell" id="top">
-    <aside class="sidebar" id="sidebar">
-      <div class="side-heading">GUIDE NAVIGATION</div>
-      <a class="nav-link active" href="#unova"><span class="nav-dot"></span>Unova <small>Pages 1–4</small></a>
-      <a class="nav-link" href="#hoenn"><span class="nav-dot"></span>Hoenn <small>Pages 5–6</small></a>
-      <a class="nav-link" href="#kanto"><span class="nav-dot"></span>Kanto <small>Pages 7–9</small></a>
-      <a class="nav-link" href="#johto"><span class="nav-dot"></span>Johto <small>Pages 10–12</small></a>
-      <a class="nav-link" href="#sinnoh"><span class="nav-dot"></span>Sinnoh <small>Pages 13–16</small></a>
-      <div class="side-note"><strong>Color accuracy</strong><p>Pokémon names, movesets and reminders are shown directly from your PDF so their original colors are preserved.</p></div>
-      <div class="side-foot">Personal gym rerun reference</div>
-    </aside>
-    <main class="content">
-      <section class="intro">
-        <div class="eyebrow">POKEMMO · TRAINER REFERENCE</div>
-        <h1>Gym Rerun <span>Guide</span></h1>
-        <p>Your regional gym notes, leads, movesets and reminders in one place.</p>
-        <div class="intro-meta"><span>◉ 5 regions</span><span>▤ 16 PDF pages</span><span>Original color coding</span></div>
-      </section>
-      <div class="notice"><span class="notice-icon">i</span><div><b>Original PDF colors preserved</b><p>These page previews are rendered from your PDF. Pokémon and move text colors are not recolored or guessed.</p></div></div>
-      <section class="region" id="unova"><div class="region-heading"><div><div class="eyebrow">REGION 01</div><h2>Unova</h2></div><span class="page-count">4 pages</span></div><div class="pages" data-region="Unova"></div></section>
-      <section class="region" id="hoenn"><div class="region-heading"><div><div class="eyebrow">REGION 02</div><h2>Hoenn</h2></div><span class="page-count">2 pages</span></div><div class="pages" data-region="Hoenn"></div></section>
-      <section class="region" id="kanto"><div class="region-heading"><div><div class="eyebrow">REGION 03</div><h2>Kanto</h2></div><span class="page-count">3 pages</span></div><div class="pages" data-region="Kanto"></div></section>
-      <section class="region" id="johto"><div class="region-heading"><div><div class="eyebrow">REGION 04</div><h2>Johto</h2></div><span class="page-count">3 pages</span></div><div class="pages" data-region="Johto"></div></section>
-      <section class="region" id="sinnoh"><div class="region-heading"><div><div class="eyebrow">REGION 05</div><h2>Sinnoh</h2></div><span class="page-count">4 pages</span></div><div class="pages" data-region="Sinnoh"></div></section>
-      <footer><span>PokeMMO Gym Rerun Guide</span><span>Built from the supplied PDF · GitHub Pages ready</span></footer>
-    </main>
-  </div>
-  <script src="script.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131b"><meta name="description" content="PokéMMO gym rerun route guide with color-coded Pokémon and moves."><title>PokéMMO Gym Rerun Guide</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="shell"><aside class="sidebar"><a class="brand" href="#top"><span class="brand-mark">◈</span><span>POKÉMMO<span class="brand-sub">GYM RERUN</span></span></a><div class="side-label">REGIONS</div><nav id="region-nav" aria-label="Regions"></nav><div class="sidebar-foot">ROUTE REFERENCE<br><span>Converted from your PDF</span></div></aside>
+<main id="top"><header class="topbar"><div class="crumb">TOOLS <span>/</span> GYM RERUN <span>/</span> SIX PILLAR</div><div class="top-actions"><span class="live-dot"></span><span>PERSONAL ROUTE</span></div></header><section class="hero"><div class="eyebrow">POKÉMMO · TRAINER NOTES</div><h1>Gym Rerun <em>Guide</em></h1><p class="hero-copy">Your regional route notes, battle leads, move combinations, and reminders — organized for quick reference.</p><div class="hero-stats"><div><strong id="region-count">5</strong><span>REGIONS</span></div><div><strong id="gym-count">—</strong><span>ROUTE ENTRIES</span></div><div><strong>LIVE</strong><span>SEARCH & FILTER</span></div></div></section>
+<section class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search Pokémon, moves, gyms…" autocomplete="off"><kbd>CTRL K</kbd></label><div class="legend"><span><i class="dot pokemon"></i> Pokémon</span><span><i class="dot move"></i> Moves</span><span><i class="dot note"></i> Notes</span></div></section>
+<div id="content" class="content"></div><footer>Made from your original route document · Color-coded names and moves retained.</footer></main></div><script src="app.js"></script></body></html>

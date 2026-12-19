@@ -1,0 +1,24 @@
+fetch('data.json').then(r=>r.json()).then(data=>{
+ const nav=document.querySelector('#region-nav'), content=document.querySelector('#content'), search=document.querySelector('#search');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const rich=spans=>spans.map(s=>`<span style="color:${s.color};${s.bold?'font-weight:800;':''}">${esc(s.text)}</span>`).join('');
+ const indent=n=>n<24?0:n<42?1:n<60?2:3;
+ let gymTotal=0;
+ data.regions.forEach((region,ri)=>{
+   const id='region-'+ri; const a=document.createElement('a');a.href='#'+id;a.textContent=region.name; if(ri===0)a.classList.add('active');nav.append(a);
+   const section=document.createElement('section');section.className='region-section';section.id=id;
+   const heading=document.createElement('div');heading.className='region-heading';heading.innerHTML=`<h2>${esc(region.name)}</h2><div class="rule"></div><span class="count">${region.gyms.length} ENTRIES</span>`;section.append(heading);
+   if(region.intro.length){const intro=document.createElement('div');intro.className='region-intro';intro.innerHTML=region.intro.map(l=>`<p>${rich(l.spans)}</p>`).join('');section.append(intro)}
+   const grid=document.createElement('div');grid.className='gym-grid';
+   region.gyms.forEach((gym,gi)=>{gymTotal++;const card=document.createElement('article');card.className='gym-card';card.dataset.search=(gym.title+' '+gym.lines.map(l=>l.text).join(' ')).toLowerCase();
+     const head=document.createElement('div');head.className='gym-head';head.innerHTML=`<h3>${esc(gym.title)}</h3><span class="gym-kicker">ROUTE ${String(gi+1).padStart(2,'0')}</span>`;card.append(head);
+     const body=document.createElement('div');body.className='gym-body';
+     gym.lines.forEach(l=>{const p=document.createElement('p');let cls='route-line';const t=l.text.trim();if(/^\[.*\]$/.test(t)||/^(HEAL|Equip Choice)/i.test(t))cls+=' note-line';else if(/^●|^•/.test(t))cls+=' bullet';else if(/^○/.test(t))cls+=' subbullet';cls+=` indent-${indent(l.indent)}`;p.className=cls;p.innerHTML=rich(l.spans);body.append(p)});
+     card.append(body);grid.append(card);
+   });section.append(grid);content.append(section);
+ });
+ document.querySelector('#region-count').textContent=data.regions.length;document.querySelector('#gym-count').textContent=gymTotal;
+ function filter(){const q=search.value.trim().toLowerCase();document.querySelectorAll('.gym-card').forEach(c=>c.classList.toggle('hidden',q&&!c.dataset.search.includes(q)));document.querySelectorAll('.region-section').forEach(s=>{const cards=[...s.querySelectorAll('.gym-card')];s.classList.toggle('hidden',q&&cards.every(c=>c.classList.contains('hidden')))});}
+ search.addEventListener('input',filter);document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'){search.value='';filter();search.blur()}});
+ const links=[...nav.querySelectorAll('a')];const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.region-section').forEach(s=>obs.observe(s));
+}).catch(err=>{document.querySelector('#content').innerHTML='<p class="empty">Could not load route data. Open this site through a local web server or GitHub Pages.</p>';console.error(err)});
